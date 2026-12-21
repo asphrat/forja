@@ -284,7 +284,10 @@ export const reopenTask = (id: string) => db.tasks.update(id, { completed: 0, co
 export const deleteTask = (id: string) => db.tasks.delete(id);
 
 /** Junta tarefas e sessões nos números que o motor de previsão usa. */
-export function toTaskStats(tasks: Task[], sessions: FocusSession[]): TaskStats[] {
+/** Tarefa do banco com os números derivados das sessões. */
+export type TaskView = Omit<Task, 'completed'> & TaskStats;
+
+export function toTaskStats(tasks: Task[], sessions: FocusSession[]): TaskView[] {
   const byTask = new Map<string, FocusSession[]>();
   for (const s of sessions) if (s.taskId) byTask.set(s.taskId, [...(byTask.get(s.taskId) ?? []), s]);
   return tasks.map((t) => {
