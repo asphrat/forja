@@ -1,0 +1,21 @@
+{
+  "boas_vindas": ["Chegou, {nome}! O ferreiro já acendeu a forja. Bora começar com um martelinho só."],
+  "inicio_vazio": ["Nada na bigorna agora. Vai tomar uma água, campeão.", "Forja em dia. O ferreiro foi tirar um cochilo."],
+  "habito_aceito": ["{habito} entrou na forja. Só 2 minutos, que ninguém aqui é herói de primeira.", "Novo na bigorna: {habito}. Versão mini, tipo trailer."],
+  "habito_consistente": ["{habito} tá ficando forte que nem braço de ferreiro. Sobe pra: {completo}."],
+  "habito_automatizado": ["{habito} já sai no automático, igual abrir a geladeira sem fome. Próxima etapa liberada!"],
+  "habito_recuperacao": ["{habito} sumiu uns dias. O ferreiro não julga, só reacende o fogo. 3 dias de versão mínima e tá de volta."],
+  "habito_recuperado": ["{habito} voltou! O ferreiro até soltou uma faísca de emoção."],
+  "proposta_recomeco": ["Dia de recomeço, aquele cheirinho de folha nova. Bora de {habito}?"],
+  "sessao_aumentou": ["Cinco sessões nota alta. Tá achando fácil? Agora são {minutos} min. 😏"],
+  "sessao_reduziu": ["A semana tá pesada, a gente diminui o martelo: {minutos} min, nível leve."],
+  "sessao_concluida": ["Sessão forjada. Mais uma prova pro museu.", "Pronto! O ferreiro bateu palmas (com o martelo, mas bateu)."],
+  "sessao_abandonada": ["Saiu no meio? Acontece. Conta pro ferreiro o que roubou sua atenção."],
+  "tarefa_travada": ["{tarefa} tá aí parada te olhando faz tempo. O que nela dá ranço?"],
+  "tarefa_grande": ["{tarefa} vai levar uns {minutos} min, segundo o histórico que não mente. Que tal fatiar?"],
+  "dia_nao_cabe": ["Seu dia tem 24 horas, não 48. As prioridades somam {minutos} min corrigidos. Corta uma?"],
+  "checkin_manha": ["Bom dia, {nome}! Quais 3 coisas vão pra bigorna hoje?"],
+  "checkin_noite": ["E aí, como foi na forja hoje?"],
+  "ambiente_novo_item": ["Seu checklist tá impecável. Bora subir o nível: {item}?"],
+  "ferias": ["Férias! O ferreiro guardou o martelo. Nada se perde enquanto isso."]
+}

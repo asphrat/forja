@@ -1,0 +1,18 @@
+{
+  "id": "dormir-melhor",
+  "title": "Dormir melhor",
+  "description": "Noites que preparam o dia seguinte: sono é a base do foco e do autocontrole.",
+  "goal": "sono",
+  "steps": [
+    { "order": 1, "why": "Um alarme para começar a desacelerar avisa o corpo antes da hora de deitar.",
+      "habit": { "name": "Alarme de desacelerar", "anchor": "1 hora antes de dormir", "trigger": "Alarme \"hora de desacelerar\"", "minimal": "Desligar a TV ou o computador", "full": "Luzes baixas e telas desligadas", "durationMin": 1, "period": "noite" } },
+    { "order": 2, "why": "Carregar o celular longe da cama remove o último scroll da noite e o primeiro da manhã.",
+      "habit": { "name": "Celular longe da cama", "anchor": "Depois de escovar os dentes", "trigger": "Escova guardada", "minimal": "Celular fora do alcance da mão", "full": "Celular carregando fora do quarto", "durationMin": 1, "period": "noite" } },
+    { "order": 3, "why": "Anotar pendências tira da cabeça o que ficaria rodando na hora de dormir.",
+      "habit": { "name": "Esvaziar a cabeça", "anchor": "Ao sentar na cama", "trigger": "Caderno na mesa de cabeceira", "minimal": "Uma linha", "full": "Pendências de amanhã e uma gratidão", "durationMin": 3, "period": "noite" } },
+    { "order": 4, "why": "Ler em papel é um sinal claro de fim de dia e substitui a tela.",
+      "habit": { "name": "Leitura de papel", "anchor": "Depois de esvaziar a cabeça", "trigger": "Livro em cima do travesseiro", "minimal": "1 página", "full": "15 minutos", "durationMin": 15, "period": "noite" } },
+    { "order": 5, "why": "Horário regular de dormir estabiliza o relógio biológico mais do que qualquer truque.",
+      "habit": { "name": "Deitar no horário", "anchor": "No horário-alvo de dormir", "trigger": "Notificação do horário", "minimal": "Deitar até 30 min depois do horário", "full": "Deitar no horário certinho", "durationMin": 1, "period": "noite" } }
+  ]
+}

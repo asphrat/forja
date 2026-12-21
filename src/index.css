@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body, #root { min-height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  overscroll-behavior-y: none;
+}
+.pt-safe { padding-top: max(env(safe-area-inset-top), 1rem); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+input, textarea, select { font-size: 16px; } /* evita zoom no iPhone */
+
+@layer components {
+  .input {
+    @apply w-full rounded-xl bg-stone-800 border border-stone-700 px-3 py-2.5 text-stone-100 placeholder-stone-500 outline-none focus:border-brasa-500;
+  }
+  .label { @apply block text-sm text-stone-400 mb-1; }
+}
+
+input[type='range'] { accent-color: #f97316; }
