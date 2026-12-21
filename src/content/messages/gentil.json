@@ -1,0 +1,21 @@
+{
+  "boas_vindas": ["Que bom ter você aqui, {nome}. Vamos começar pequeno: um passo de cada vez."],
+  "inicio_vazio": ["Nada pendente agora. Aproveite o respiro.", "Tudo em dia por enquanto. Você merece essa pausa."],
+  "habito_aceito": ["{habito} começa hoje, na versão de 2 minutos. Pequeno de propósito.", "Combinado: {habito}, só a versão mínima por enquanto."],
+  "habito_consistente": ["{habito} já está firme. Pode crescer um pouco: {completo}.", "Você manteve {habito} com constância. Hora de ir para a versão completa, se quiser."],
+  "habito_automatizado": ["{habito} virou parte de você. Uma nova etapa da jornada está liberada.", "{habito} já roda sozinho. Que tal o próximo passo?"],
+  "habito_recuperacao": ["{habito} ficou para trás uns dias, e tudo bem. Vamos voltar devagar: 3 dias da versão mínima.", "Recaída é informação, faz parte do caminho. Recomeçar {habito} leva só 2 minutos."],
+  "habito_recuperado": ["Três dias seguidos de {habito}. Você está de volta.", "{habito} voltou aos trilhos. Bem-vindo de volta."],
+  "proposta_recomeco": ["Hoje é um bom dia para começar algo novo: {habito}. Aceita?", "Dias de recomeço ajudam. Que tal começar {habito} hoje?"],
+  "sessao_aumentou": ["Suas sessões estão rendendo bem. A próxima terá {minutos} min.", "Cinco sessões ótimas seguidas. Vamos para {minutos} min."],
+  "sessao_reduziu": ["Esta semana pediu sessões mais curtas. Vamos de {minutos} min, no nível leve.", "Ajustei para {minutos} min. Menor e possível vale mais que grande e travado."],
+  "sessao_concluida": ["Sessão concluída. Mais uma prova de quem você é.", "Feito. Respire um pouco antes da próxima."],
+  "sessao_abandonada": ["Parar também é dado. O que atrapalhou essa sessão?", "Tudo bem interromper. Da próxima vez, tente 2 minutos a menos."],
+  "tarefa_travada": ["{tarefa} foi adiada algumas vezes. O que nela incomoda?", "Parece que {tarefa} está pesando. Quer quebrar em passos ou fazer só 2 minutos?"],
+  "tarefa_grande": ["Pelo seu histórico, {tarefa} leva uns {minutos} min. Dividir em partes menores pode ajudar."],
+  "dia_nao_cabe": ["As prioridades somam uns {minutos} min corrigidos, mais do que cabe hoje. Quer deixar uma para amanhã?"],
+  "checkin_manha": ["Bom dia, {nome}. Quais são as 3 coisas que importam hoje?"],
+  "checkin_noite": ["Como foi o dia? Uma linha basta."],
+  "ambiente_novo_item": ["Seu checklist está sendo cumprido quase sempre. Quer acrescentar um item: {item}?"],
+  "ferias": ["Modo férias ligado. Seus hábitos estão congelados, sem perder progresso."]
+}

@@ -1,0 +1,21 @@
+{
+  "boas_vindas": ["Bem-vindo, {nome}. Um hábito por vez, começando pequeno."],
+  "inicio_vazio": ["Nada pendente.", "Tudo em dia."],
+  "habito_aceito": ["{habito}: começa hoje, versão mínima.", "{habito} ativado. 2 minutos por dia."],
+  "habito_consistente": ["{habito} está consistente. Próximo nível: {completo}."],
+  "habito_automatizado": ["{habito} automatizado. Próxima etapa liberada."],
+  "habito_recuperacao": ["{habito}: modo recuperação. Meta: 3 dias seguidos da versão mínima."],
+  "habito_recuperado": ["{habito} recuperado. Segue."],
+  "proposta_recomeco": ["Dia de recomeço. Começar {habito} hoje?"],
+  "sessao_aumentou": ["5 sessões boas seguidas. Próxima: {minutos} min."],
+  "sessao_reduziu": ["Taxa baixa na semana. Próxima: {minutos} min, nível leve."],
+  "sessao_concluida": ["Concluída. +1 prova.", "Feito."],
+  "sessao_abandonada": ["Sessão interrompida. Anote o que atrapalhou."],
+  "tarefa_travada": ["{tarefa} adiada de novo. O que incomoda nela?"],
+  "tarefa_grande": ["{tarefa}: uns {minutos} min corrigidos. Divida."],
+  "dia_nao_cabe": ["Prioridades: {minutos} min corrigidos. Não cabe. Corte uma."],
+  "checkin_manha": ["Bom dia. 3 prioridades."],
+  "checkin_noite": ["Revisão do dia."],
+  "ambiente_novo_item": ["Checklist cumprido. Novo item: {item}?"],
+  "ferias": ["Férias: hábitos congelados."]
+}
