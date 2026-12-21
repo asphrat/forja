@@ -82,7 +82,7 @@ export default function Home() {
     <div className="mx-auto max-w-md px-4 pt-safe pb-28">
       <header className="flex items-start justify-between mb-6">
         <div>
-          <p className="text-stone-400 text-sm capitalize">{longDate()}</p>
+          <p className="text-stone-400 text-sm first-letter:uppercase">{longDate()}</p>
           <h1 className="text-2xl font-semibold">
             {greeting()}, {profile.name}
           </h1>

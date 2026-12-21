@@ -332,3 +332,21 @@ Depois, implemente em commits pequenos, rode os testes a cada etapa e, no fim, m
 ```
 
 **Dicas de uso:** peça uma fase por sessão; ao fim de cada fase, peça ao Claude Code para atualizar o BLUEPRINT.md com o que mudou; e use o app de verdade por alguns dias antes de pedir a fase seguinte.
+
+## Estado da implementação (Fase 1, 21/12/2026)
+
+O que foi decidido ao implementar, além do texto acima:
+
+- **"2 dias perdidos"** são 2 dias seguidos. Hoje só conta depois de feito (o dia ainda não acabou).
+- **Consistência** usa os últimos 14 ou 21 dias **válidos** desde a entrada no estado: dias congelados (modo férias) esticam a janela em vez de contar como perdidos. A versão mínima conta como feita.
+- **Recuperação** tem prioridade sobre progresso na mesma avaliação.
+- **Força do hábito** no painel: fração de dias feitos nos últimos 21 dias de calendário, sem exigir sequência.
+- **Dificuldade adaptativa** só olha sessões posteriores ao último ajuste, para não somar +5 min a cada sessão boa nova. Sessões "só 2 minutos" ficam fora da conta.
+- **Focus Score** na Fase 1: concluídas ÷ (concluídas + abandonadas) × 100.
+- **Previsão pulada**: a tarefa ainda pode virar prova, mas fica fora do fator de tempo e do erro de chatice.
+- **Feedback de chatice** na hora de prever: com 3+ tarefas da categoria, mostra a previsão menos o erro médio da categoria.
+- **Taxa de conclusão (30 dias)**: entre as tarefas iniciadas na janela (primeira sessão, ou versão mínima), quantas foram concluídas.
+- **Nível de sessão no PWA** (ainda sem bloqueio real): leve encerra livre; firme exige 30 s de espera e o motivo; bloqueio total esconde o botão de encerrar (há uma saída de emergência digitando "encerrar").
+- **Desafios** das Jornadas ficaram de fora; as etapas das três Jornadas iniciais são todas hábitos.
+- **Gamificação** (XP, gemas) foi para a Fase 3, junto com as recompensas.
+- Tabela extra `coachNotes` guarda as mensagens do coach mostradas no Início.
