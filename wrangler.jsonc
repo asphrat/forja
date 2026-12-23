@@ -1,0 +1,12 @@
+// Deploy no Cloudflare Workers como site estático (sem código de servidor).
+// O Cloudflare roda `npm run build` e depois `npx wrangler deploy`, que envia a pasta dist/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "forja",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Rotas como /tarefas ou /painel devolvem o index.html (app de página única).
+    "not_found_handling": "single-page-application"
+  }
+}
