@@ -35,7 +35,8 @@ Para mudar limites do motor, edite `src/engine/config.ts`. Para mudar textos pad
 O iPhone só instala um PWA servido por **HTTPS**. Os dados continuam só no aparelho: o servidor entrega apenas os arquivos do app.
 
 1. **Publique a pasta `dist/`** num destes lugares:
-   - **Cloudflare Pages** ou **Netlify** (grátis, aceitam repositório privado): conecte o repositório, comando de build `npm run build`, pasta de saída `dist`. O arquivo `public/_redirects` já cuida das rotas.
+   - **Cloudflare Workers** (grátis, aceita repositório privado): conecte o repositório, comando de build `npm run build`, comando de deploy `npx wrangler deploy`. O arquivo `wrangler.jsonc` já diz para servir `dist/` e devolver `index.html` nas rotas do app.
+   - **Netlify** (grátis): comando de build `npm run build`, pasta de saída `dist`, e uma regra de redirecionamento `/* /index.html 200` para as rotas.
    - **Seu homelab**: sirva `dist/` com Caddy (HTTPS automático) ou atrás do Tailscale com `tailscale serve`. Qualquer servidor precisa devolver `index.html` para rotas desconhecidas.
 2. No iPhone, abra o endereço no **Safari**.
 3. Toque em **Compartilhar → Adicionar à Tela de Início**.
