@@ -61,6 +61,42 @@ export const config = {
     /** Sessões avaliadas numa faixa para ela entrar na comparação. */
     minSessions: 3,
   },
+  game: {
+    seasonDays: 66,
+    /** Dias da temporada que são marcos, com o XP de bônus de cada um. */
+    milestones: { 7: 25, 21: 50, 33: 75, 66: 150 } as Record<number, number>,
+    /** Fração de dias ativos até o marco para ganhar o bônus. */
+    milestoneActiveShare: 0.5,
+    xp: {
+      habitFull: 10,
+      habitMinimal: 5,
+      taskProof: 15,
+      priorityBonus: 10,
+      sessionBase: 10,
+      /** +1 XP a cada N minutos de sessão concluída. */
+      sessionMinutesPerPoint: 5,
+      /** Sessão "só 2 minutos" concluída, ou sessão encerrada com ao menos 2 min. */
+      smallSession: 3,
+      checkin: 5,
+      journalLine: 5,
+      habitGrowing: 30,
+      habitAutomatic: 100,
+    },
+    /** XP para ir do nível L ao L+1 = base + step × (L − 1). */
+    level: { base: 100, step: 50 },
+    attributeLevel: { base: 50, step: 25 },
+    /** Sequência: 1 dia perdido é perdoado se não houve outro perdão nos últimos N dias. */
+    streakGraceWindowDays: 7,
+    /** Pontuação mínima (0–100) de cada rank, do menos ao mais nobre. */
+    ranks: [
+      { id: 'ferro', label: 'Ferro', min: 0 },
+      { id: 'cobre', label: 'Cobre', min: 40 },
+      { id: 'prata', label: 'Prata', min: 55 },
+      { id: 'ouro', label: 'Ouro', min: 70 },
+      { id: 'platina', label: 'Platina', min: 85 },
+    ],
+    pieceStages: 6,
+  },
 } as const;
 
 export type Config = typeof config;
