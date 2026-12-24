@@ -1,6 +1,12 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Nav } from './components/Nav';
+import { XpToast } from './components/XpToast';
+import { useGame } from './lib/game';
+import Character from './screens/Character';
+import Season from './screens/Season';
+import SeasonNew from './screens/SeasonNew';
+import SeasonSummary from './screens/SeasonSummary';
 import { evaluateHabits, todayKey } from './db/actions';
 import { useProfile } from './lib/hooks';
 import CheckinEvening from './screens/CheckinEvening';
@@ -49,6 +55,7 @@ function Shell() {
   const profile = useProfile();
   const loc = useLocation();
   useDailyEvaluation(!!profile);
+  const game = useGame();
 
   if (profile === null) return null; // carregando
   if (!profile) return <Onboarding />;
@@ -70,11 +77,16 @@ function Shell() {
         <Route path="/sessao/:id" element={<Session />} />
         <Route path="/sessao/:id/fim" element={<SessionEnd />} />
         <Route path="/painel" element={<Dashboard />} />
+        <Route path="/ficha" element={<Character />} />
+        <Route path="/tempera" element={<Season />} />
+        <Route path="/tempera/nova" element={<SeasonNew />} />
+        <Route path="/tempera/:id" element={<SeasonSummary />} />
         <Route path="/ajustes" element={<Settings />} />
         <Route path="/ajustes/mensagens" element={<Messages />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       {!hideNav && <Nav />}
+      <XpToast game={game} />
     </>
   );
 }
