@@ -177,3 +177,19 @@ describe('regra 8: tom e modelos de mensagem', () => {
     expect(renderMessage(banks.direto, 'habito_aceito', { habito: 'Ler' }, () => 0)).toBe('Ler: começa hoje, versão mínima.');
   });
 });
+
+describe('plano da Têmpera pelas áreas', () => {
+  it('intercala as áreas e limita o número de etapas', async () => {
+    const { buildAreaJourney } = await import('../journey');
+    const mk = (p: string, n: number) => ({
+      habits: Array.from({ length: n }, (_, i) => ({
+        name: `${p}${i + 1}`, anchor: '', trigger: '', minimal: '', full: '', durationMin: 1, period: 'manha' as const, why: 'w',
+      })),
+    });
+    const j = buildAreaJourney('t1', 'Têmpera 1', [mk('a', 3), mk('b', 1), mk('c', 3)], 6);
+    expect(j.steps.map((s) => s.habit.name)).toEqual(['a1', 'b1', 'c1', 'a2', 'c2', 'a3']);
+    expect(j.steps.map((s) => s.order)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(j.steps[0].why).toBe('w');
+    expect(buildAreaJourney('t', 'T', [mk('a', 2)], 6).steps).toHaveLength(2);
+  });
+});

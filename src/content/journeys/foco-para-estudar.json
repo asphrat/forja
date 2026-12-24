@@ -4,15 +4,75 @@
   "description": "Estudo constante, com menos fricção para começar e mais retenção.",
   "goal": "foco",
   "steps": [
-    { "order": 1, "why": "Deixar o material aberto reduz o custo de começar, que é onde a procrastinação mora.",
-      "habit": { "name": "Mesa pronta", "anchor": "Ao terminar o jantar", "trigger": "Prato na pia", "minimal": "Abrir o material na página certa", "full": "Mesa limpa, material aberto e água", "durationMin": 2, "period": "noite" } },
-    { "order": 2, "why": "Começar é o gargalo; 2 minutos bastam para a tarefa ficar \"aberta\" e puxar você de volta.",
-      "habit": { "name": "Estudar 2 minutos", "anchor": "Ao sentar na mesa pronta", "trigger": "Material aberto", "minimal": "Ler 1 parágrafo", "full": "Uma sessão de foco de estudo", "durationMin": 25, "period": "noite" } },
-    { "order": 3, "why": "Testar-se fixa mais do que reler. Três perguntas já fazem diferença.",
-      "habit": { "name": "Revisar testando", "anchor": "Ao terminar a sessão de estudo", "trigger": "Timer acabou", "minimal": "Responder 1 pergunta de memória", "full": "Responder 5 perguntas sem olhar", "durationMin": 5, "period": "noite" } },
-    { "order": 4, "why": "O celular em outro cômodo tira a tentação do campo de visão; a fricção faz o resto.",
-      "habit": { "name": "Celular fora do quarto de estudo", "anchor": "Antes de iniciar a sessão", "trigger": "Ritual de início", "minimal": "Celular virado para baixo", "full": "Celular em outro cômodo", "durationMin": 1, "period": "noite" } },
-    { "order": 5, "why": "Esvaziar a mente no fim do dia reduz o resíduo de atenção para amanhã.",
-      "habit": { "name": "Fechar o dia de estudo", "anchor": "Ao guardar o material", "trigger": "Material fechado", "minimal": "Anotar onde parei", "full": "Anotar onde parei e o próximo passo", "durationMin": 2, "period": "noite" } }
+    {
+      "order": 1,
+      "why": "Deixar o material aberto reduz o custo de começar, que é onde a procrastinação mora.",
+      "habit": {
+        "name": "Mesa pronta",
+        "anchor": "Ao terminar o jantar",
+        "trigger": "Prato na pia",
+        "minimal": "Abrir o material na página certa",
+        "full": "Mesa limpa, material aberto e água",
+        "durationMin": 2,
+        "period": "noite",
+        "area": "mente"
+      }
+    },
+    {
+      "order": 2,
+      "why": "Começar é o gargalo; 2 minutos bastam para a tarefa ficar \"aberta\" e puxar você de volta.",
+      "habit": {
+        "name": "Estudar 2 minutos",
+        "anchor": "Ao sentar na mesa pronta",
+        "trigger": "Material aberto",
+        "minimal": "Ler 1 parágrafo",
+        "full": "Uma sessão de foco de estudo",
+        "durationMin": 25,
+        "period": "noite",
+        "area": "mente"
+      }
+    },
+    {
+      "order": 3,
+      "why": "Testar-se fixa mais do que reler. Três perguntas já fazem diferença.",
+      "habit": {
+        "name": "Revisar testando",
+        "anchor": "Ao terminar a sessão de estudo",
+        "trigger": "Timer acabou",
+        "minimal": "Responder 1 pergunta de memória",
+        "full": "Responder 5 perguntas sem olhar",
+        "durationMin": 5,
+        "period": "noite",
+        "area": "mente"
+      }
+    },
+    {
+      "order": 4,
+      "why": "O celular em outro cômodo tira a tentação do campo de visão; a fricção faz o resto.",
+      "habit": {
+        "name": "Celular fora do quarto de estudo",
+        "anchor": "Antes de iniciar a sessão",
+        "trigger": "Ritual de início",
+        "minimal": "Celular virado para baixo",
+        "full": "Celular em outro cômodo",
+        "durationMin": 1,
+        "period": "noite",
+        "area": "tela"
+      }
+    },
+    {
+      "order": 5,
+      "why": "Esvaziar a mente no fim do dia reduz o resíduo de atenção para amanhã.",
+      "habit": {
+        "name": "Fechar o dia de estudo",
+        "anchor": "Ao guardar o material",
+        "trigger": "Material fechado",
+        "minimal": "Anotar onde parei",
+        "full": "Anotar onde parei e o próximo passo",
+        "durationMin": 2,
+        "period": "noite",
+        "area": "mente"
+      }
+    }
   ]
 }

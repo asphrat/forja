@@ -23,3 +23,8 @@ input, textarea, select { font-size: 16px; } /* evita zoom no iPhone */
 }
 
 input[type='range'] { accent-color: #f97316; }
+
+@keyframes toast {
+  from { transform: translateY(-12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

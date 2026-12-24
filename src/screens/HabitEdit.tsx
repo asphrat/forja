@@ -3,6 +3,8 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Badge, Button, Chips, Screen, Section } from '../components/ui';
 import { acceptProposal, deleteHabit, newHabit, saveHabit } from '../db/actions';
 import { db, type Habit } from '../db/schema';
+import { AREAS } from '../content/areas';
+import type { Area } from '../engine/game';
 import type { Period } from '../engine/types';
 import { STATE_LABEL } from '../lib/format';
 
@@ -54,6 +56,10 @@ export default function HabitEdit() {
         <div>
           <span className="label">Rotina</span>
           <Chips options={PERIODS} value={h.routineId as Period} onChange={(routineId) => set({ routineId })} />
+        </div>
+        <div>
+          <span className="label">Área da vida (alimenta um atributo da Ficha)</span>
+          <Chips options={AREAS.map((a) => ({ value: a.id, label: a.label }))} value={h.area} onChange={(area: Area) => set({ area })} />
         </div>
         {h.why && (
           <Section title="Por quê">
