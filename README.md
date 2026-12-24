@@ -60,4 +60,14 @@ Dicas:
 - Painel: Focus Score, foco da semana, força dos hábitos, previsto × real, melhores horários e locais, efeito do ritual.
 - Motor de regras: estados do hábito, dificuldade adaptativa, tarefa travada, datas de recomeço, tom sem culpa.
 
+## Fase 1.5: Têmpera
+
+- Temporadas de 66 dias com marcos, rank em metais (Ferro → Platina) e resumo final.
+- Missões do dia com XP, níveis com títulos de ferreiro e aviso de XP.
+- Ficha de personagem com 4 atributos, sequência tolerante e rival fantasma.
+- Nova Têmpera pela Jornada atual ou pelo quiz de áreas da vida.
+- Peça forjada que evolui ao longo da temporada.
+
+Regras e valores em `src/engine/game/` e na seção `game` de `src/engine/config.ts`.
+
 Ficam para a Fase 2: escudo de atenção (pausa consciente via Atalhos do iOS), regras de bloqueio, extensão de navegador e notificações Web Push.

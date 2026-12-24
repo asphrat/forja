@@ -298,9 +298,10 @@ Quatro fases, cada uma usável no dia a dia antes de passar para a próxima. Pe�
 
 1. **Fase 1, núcleo (MVP).** PWA com onboarding, rotinas e hábitos com player, sessões de foco com timer, pensamentos soltos e ritual de início, previsão vs. realidade com fator de correção de tempo, provas de identidade, check-ins de manhã e noite, motor de regras (estados do hábito, dificuldade adaptativa, tarefa travada) e painel básico.
    - Pronto quando: você usa por 14 dias seguidos sem precisar de outro app de hábitos.
+1.5. **Fase 1.5, Têmpera (gamificação).** Ver a seção "Fase 1.5: Têmpera". Entrou antes do escudo porque é a estrutura do app final.
 2. **Fase 2, escudo.** Tela de pausa consciente acessível por URL (para os Atalhos do iOS), regras de bloqueio, registro de pausas, extensão de navegador para o PC, notificações insistentes com escada e rotação de mensagens via Web Push, e o servidor de push (homelab ou nuvem Oracle).
    - Pronto quando: abrir um app de distração no iPhone sempre cai na sua tela de pausa.
-3. **Fase 3, inteligência.** Coach com LLM (conversa, revisão semanal escrita, sugestão de Jornadas), módulo de estudo com repetição espaçada, gemas, temas e recompensas surpresa, e sincronização com o servidor caseiro.
+3. **Fase 3, inteligência.** Coach com LLM (conversa, revisão semanal escrita, sugestão de Jornadas), módulo de estudo com repetição espaçada, gemas, temas e recompensas surpresa, e sincronização com o servidor caseiro. (XP, níveis e temporadas foram antecipados para a Fase 1.5.)
    - Pronto quando: a revisão semanal usa seus dados reais e sugere um ajuste concreto.
 4. **Fase 4, bloqueio nativo (opcional).** App iOS em SwiftUI com Screen Time API ou app Android para o tablet, reaproveitando o mesmo modelo de dados.
    - Pronto quando: o bloqueio total funciona com o app fechado.
@@ -350,3 +351,35 @@ O que foi decidido ao implementar, além do texto acima:
 - **Desafios** das Jornadas ficaram de fora; as etapas das três Jornadas iniciais são todas hábitos.
 - **Gamificação** (XP, gemas) foi para a Fase 3, junto com as recompensas.
 - Tabela extra `coachNotes` guarda as mensagens do coach mostradas no Início.
+
+## Fase 1.5: Têmpera (gamificação pessoal)
+
+Inspirada nas mecânicas do Life Reset: 66 Day Habit (programa de 66 dias, missões com XP, níveis, atributos de personagem, temporadas com rank), adaptadas aos princípios da Forja: competição só consigo mesmo, nada de punição e nada de texto, nome ou arte copiados. Decidido em 24/12/2026.
+
+| Mecânica | Como ficou na Forja |
+| --- | --- |
+| Programa de 66 dias | **Têmpera**: temporada de 66 dias com marcos nos dias 7, 21, 33 e 66 e resumo no fim |
+| Missões diárias com XP | Missões = hábitos já começados + as 3 prioridades do dia. Hábito feito 10 XP, versão mínima 5 |
+| Níveis | Curva: 100 XP para o nível 2, +50 a cada nível. Títulos de ferreiro (Aprendiz → Lenda da forja) |
+| Atributos | Foco, Constância, Corpo e Mente, calculados dos dados que já existem |
+| Sequências | Sequência tolerante: 1 dia perdido por semana não quebra |
+| Quiz de áreas da vida | Nova Têmpera pode continuar a Jornada atual ou montar um plano por até 4 áreas (sono, corpo, mente, foco, tela, cuidado) |
+| Temporadas com ranking | Rank da temporada em metais, do menos ao mais nobre: Ferro, Cobre, Prata, Ouro, Platina |
+| Amigos e ranking social | Fora. No lugar: **rival fantasma**, o seu XP no mesmo dia da Têmpera anterior (ou da semana passada) |
+| Modo difícil com penalidade | Fora (decisão do usuário) |
+| Visual do progresso | **Peça forjada**: de lingote bruto a lâmina acabada em 6 estágios; a cor do metal segue o rank |
+| Widgets, meditação, resumos de livros, calorias | Fora (PWA não tem widget no iPhone; o resto foge do foco) |
+
+**Regras do jogo** (valores em `src/engine/config.ts`, seção `game`; código em `src/engine/game/`):
+
+- **XP é calculado a partir dos dados, nunca gravado à parte.** Backup, importação e correções refletem no XP sem migração.
+- Fontes de XP: hábito (10 feito, 5 mínimo), tarefa que conta como prova (15) e +10 se era prioridade, sessão concluída (10 + 1 a cada 5 min), sessão "só 2 minutos" ou encerrada com 2+ min (3), check-in de manhã e de noite (5 cada), linha de diário (5), hábito chega a Crescendo (30) e a Automático (100), marcos da Têmpera (25, 50, 75, 150).
+- Nunca há XP por tempo de tela evitado.
+- **Atributos:** hábitos rendem Constância e o atributo da sua área (sono, corpo e cuidado → Corpo; mente → Mente; foco e tela → Foco). Sessões rendem Foco; tarefas de Estudo rendem Mente, as outras Foco; check-ins e marcos rendem Constância; diário rende Mente.
+- **Pontuação da Têmpera** (0 a 100) = média, por dia, da fração de missões feitas. Dias sem missões e dias de férias não contam; hoje só conta depois da primeira missão. Ranks: Ferro 0, Cobre 40, Prata 55, Ouro 70, Platina 85.
+- **Marco** só rende bônus se pelo menos metade dos dias até ele tiveram alguma missão feita.
+- **Dia ativo** = ao menos uma missão feita. A sequência perdoa 1 dia perdido se não houve outro perdão nos últimos 7 dias; dois dias seguidos perdidos encerram.
+- **Plano por áreas:** o primeiro hábito de cada área escolhida, na ordem, depois o segundo de cada uma, até 6 etapas, liberadas como na Jornada (um hábito em construção por rotina).
+- A Têmpera é fechada (rank final gravado) ao abrir o resumo depois do dia 66.
+
+**Modelo de dados (v2 do Dexie):** Hábito ganha `area`, `startedOn`, `reachedGrowingOn`, `reachedAutomaticOn`; nova tabela `seasons` (number, startDate, mode, areas, journeyId, closedAt, finalScore, finalRank). A migração preenche esses campos nos hábitos existentes.
