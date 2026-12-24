@@ -4,15 +4,75 @@
   "description": "Uma manhã que começa a seu favor, um hábito por vez.",
   "goal": "manha",
   "steps": [
-    { "order": 1, "why": "Hidratar logo cedo é o gatilho mais fácil de lembrar: o copo já fica pronto na noite anterior.",
-      "habit": { "name": "Copo d'água", "anchor": "Assim que eu levantar da cama", "trigger": "Copo cheio ao lado da cama", "minimal": "Um gole", "full": "Um copo inteiro", "durationMin": 1, "period": "manha" } },
-    { "order": 2, "why": "Arrumar a cama é uma vitória pequena e visível, que puxa as próximas.",
-      "habit": { "name": "Arrumar a cama", "anchor": "Depois do copo d'água", "trigger": "Ver a cama desfeita", "minimal": "Esticar o lençol", "full": "Cama completa com travesseiros", "durationMin": 2, "period": "manha" } },
-    { "order": 3, "why": "Movimento logo cedo melhora humor e atenção nas horas seguintes.",
-      "habit": { "name": "Mover o corpo", "anchor": "Depois de arrumar a cama", "trigger": "Tapete no chão do quarto", "minimal": "10 polichinelos", "full": "10 minutos de exercício", "durationMin": 10, "period": "manha" } },
-    { "order": 4, "why": "Decidir as prioridades antes de abrir mensagens protege a manhã das demandas dos outros.",
-      "habit": { "name": "Planejar o dia", "anchor": "Com o café na mão", "trigger": "Abrir a Forja antes de qualquer outro app", "minimal": "Escolher 1 prioridade", "full": "Check-in da manhã com 3 prioridades", "durationMin": 3, "period": "manha" } },
-    { "order": 5, "why": "Um bloco de foco antes do meio-dia aproveita a parte do dia em que a cabeça costuma estar mais descansada.",
-      "habit": { "name": "Primeiro bloco de foco", "anchor": "Depois de planejar o dia", "trigger": "Prioridade 1 escolhida", "minimal": "Sessão de 2 minutos", "full": "Uma sessão de foco completa", "durationMin": 25, "period": "manha" } }
+    {
+      "order": 1,
+      "why": "Hidratar logo cedo é o gatilho mais fácil de lembrar: o copo já fica pronto na noite anterior.",
+      "habit": {
+        "name": "Copo d'água",
+        "anchor": "Assim que eu levantar da cama",
+        "trigger": "Copo cheio ao lado da cama",
+        "minimal": "Um gole",
+        "full": "Um copo inteiro",
+        "durationMin": 1,
+        "period": "manha",
+        "area": "cuidado"
+      }
+    },
+    {
+      "order": 2,
+      "why": "Arrumar a cama é uma vitória pequena e visível, que puxa as próximas.",
+      "habit": {
+        "name": "Arrumar a cama",
+        "anchor": "Depois do copo d'água",
+        "trigger": "Ver a cama desfeita",
+        "minimal": "Esticar o lençol",
+        "full": "Cama completa com travesseiros",
+        "durationMin": 2,
+        "period": "manha",
+        "area": "cuidado"
+      }
+    },
+    {
+      "order": 3,
+      "why": "Movimento logo cedo melhora humor e atenção nas horas seguintes.",
+      "habit": {
+        "name": "Mover o corpo",
+        "anchor": "Depois de arrumar a cama",
+        "trigger": "Tapete no chão do quarto",
+        "minimal": "10 polichinelos",
+        "full": "10 minutos de exercício",
+        "durationMin": 10,
+        "period": "manha",
+        "area": "corpo"
+      }
+    },
+    {
+      "order": 4,
+      "why": "Decidir as prioridades antes de abrir mensagens protege a manhã das demandas dos outros.",
+      "habit": {
+        "name": "Planejar o dia",
+        "anchor": "Com o café na mão",
+        "trigger": "Abrir a Forja antes de qualquer outro app",
+        "minimal": "Escolher 1 prioridade",
+        "full": "Check-in da manhã com 3 prioridades",
+        "durationMin": 3,
+        "period": "manha",
+        "area": "foco"
+      }
+    },
+    {
+      "order": 5,
+      "why": "Um bloco de foco antes do meio-dia aproveita a parte do dia em que a cabeça costuma estar mais descansada.",
+      "habit": {
+        "name": "Primeiro bloco de foco",
+        "anchor": "Depois de planejar o dia",
+        "trigger": "Prioridade 1 escolhida",
+        "minimal": "Sessão de 2 minutos",
+        "full": "Uma sessão de foco completa",
+        "durationMin": 25,
+        "period": "manha",
+        "area": "foco"
+      }
+    }
   ]
 }

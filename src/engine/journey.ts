@@ -1,4 +1,5 @@
 import { BUILDING_STATES } from './habitState';
+import type { Area } from './game/types';
 import type { HabitState, Period } from './types';
 
 export interface HabitTemplate {
@@ -9,6 +10,7 @@ export interface HabitTemplate {
   full: string;
   durationMin: number;
   period: Period;
+  area?: Area;
 }
 
 export interface JourneyStep {
@@ -55,4 +57,30 @@ export function nextJourneyStep(
   const released = habits.filter((h) => h.journeyStep !== undefined && h.journeyStep <= currentStep);
   const allAutomatic = released.every((h) => h.state === 'automatico');
   return allAutomatic ? next : null;
+}
+
+/**
+ * Monta o plano de uma Têmpera a partir das áreas escolhidas: o primeiro hábito
+ * de cada área, na ordem escolhida, depois o segundo de cada uma, e assim por
+ * diante, até `maxSteps`. As etapas são liberadas uma de cada vez.
+ */
+export function buildAreaJourney(
+  id: string,
+  title: string,
+  areas: { habits: (HabitTemplate & { why: string })[] }[],
+  maxSteps = 6,
+): JourneyDef {
+  const steps: JourneyStep[] = [];
+  for (let round = 0; steps.length < maxSteps; round++) {
+    let added = false;
+    for (const a of areas) {
+      const h = a.habits[round];
+      if (!h || steps.length >= maxSteps) continue;
+      const { why, ...habit } = h;
+      steps.push({ order: steps.length + 1, habit, why });
+      added = true;
+    }
+    if (!added) break;
+  }
+  return { id, title, description: 'Plano montado pelas áreas que você escolheu.', goal: 'tempera', steps };
 }

@@ -1,7 +1,9 @@
 import Dexie, { type Table } from 'dexie';
 import type { MessageBank, MessageKey } from '../engine/coach';
 import type { DateKey } from '../engine/dates';
+import type { Area } from '../engine/game/types';
 import type { JourneyDef } from '../engine/journey';
+import { JOURNEYS } from '../content';
 import type { CoachTone, HabitLogStatus, HabitState, Period, SessionLevel } from '../engine/types';
 
 export type Difficulty = 'comecar' | 'manter' | 'terminar';
@@ -64,6 +66,11 @@ export interface Habit {
   why?: string;
   journeyId?: string;
   journeyStep?: number;
+  area?: Area;
+  /** Dia em que saiu de Proposto. */
+  startedOn?: DateKey;
+  reachedGrowingOn?: DateKey;
+  reachedAutomaticOn?: DateKey;
 }
 
 export interface HabitLog {
@@ -130,6 +137,19 @@ export interface Journal {
   eveningAt?: number;
 }
 
+export interface Season {
+  id?: number;
+  number: number;
+  startDate: DateKey;
+  /** Continua a Jornada atual ou usa um plano montado pelas áreas. */
+  mode: 'jornada' | 'areas';
+  areas: Area[];
+  journeyId?: string;
+  closedAt?: number;
+  finalScore?: number | null;
+  finalRank?: string;
+}
+
 export interface CoachNote {
   id?: number;
   createdAt: number;
@@ -149,6 +169,7 @@ export class ForjaDB extends Dexie {
   focusSessions!: Table<FocusSession, string>;
   journal!: Table<Journal, string>;
   coachNotes!: Table<CoachNote, number>;
+  seasons!: Table<Season, number>;
 
   constructor(name = 'forja') {
     super(name);
@@ -164,7 +185,22 @@ export class ForjaDB extends Dexie {
       journal: 'date',
       coachNotes: '++id, createdAt, seen',
     });
+    // v2 (Têmpera): temporadas e campos de jogo nos hábitos.
+    this.version(2)
+      .stores({ seasons: '++id, number, startDate' })
+      .upgrade((tx) => tx.table('habits').toCollection().modify((h: Habit) => migrateHabit(h)));
   }
+}
+
+/** Preenche os campos de jogo de um hábito criado antes da Têmpera. */
+export function migrateHabit(h: Habit) {
+  if (!h.area) {
+    const tpl = JOURNEYS.flatMap((j) => j.steps).find((st) => st.habit.name === h.name);
+    if (tpl?.habit.area) h.area = tpl.habit.area;
+  }
+  if (h.state !== 'proposto' && !h.startedOn) h.startedOn = h.createdOn;
+  if ((h.state === 'crescendo' || h.state === 'automatico') && !h.reachedGrowingOn) h.reachedGrowingOn = h.stateSince;
+  if (h.state === 'automatico' && !h.reachedAutomaticOn) h.reachedAutomaticOn = h.stateSince;
 }
 
 export const db = new ForjaDB();
@@ -180,4 +216,5 @@ export const TABLES = [
   'focusSessions',
   'journal',
   'coachNotes',
+  'seasons',
 ] as const;

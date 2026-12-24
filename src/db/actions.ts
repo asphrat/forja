@@ -3,6 +3,10 @@
  * As telas chamam estas funções; nenhuma regra de negócio mora aqui.
  */
 import { JOURNEYS, MESSAGES, DEFAULT_CATEGORIES } from '../content';
+import { areaById } from '../content/areas';
+import { isProof } from '../engine/prediction';
+import { rankFor, seasonScore, type Area, type GameInput } from '../engine/game';
+import { buildAreaJourney } from '../engine/journey';
 import { renderMessage, type MessageBank, type MessageKey, type MessageVars } from '../engine/coach';
 import { config } from '../engine/config';
 import { addDays, toDateKey, type DateKey } from '../engine/dates';
@@ -89,6 +93,8 @@ function habitFromStep(step: JourneyStep, journey: JourneyDef, state: Habit['sta
     why: step.why,
     journeyId: journey.id,
     journeyStep: step.order,
+    area: step.habit.area,
+    ...(state !== 'proposto' ? { startedOn: t } : {}),
   };
 }
 
@@ -144,7 +150,12 @@ export async function evaluateHabits(today: DateKey = todayKey()) {
     const logs = await db.habitLogs.where('habitId').equals(h.id).toArray();
     const next = evaluateHabit(h, logs, today, frozen);
     if (!next) continue;
-    await db.habits.update(h.id, { state: next.state, stateSince: next.stateSince });
+    await db.habits.update(h.id, {
+      state: next.state,
+      stateSince: next.stateSince,
+      ...(next.state === 'crescendo' && !h.reachedGrowingOn ? { reachedGrowingOn: next.stateSince } : {}),
+      ...(next.state === 'automatico' && !h.reachedAutomaticOn ? { reachedAutomaticOn: next.stateSince } : {}),
+    });
     const vars = { habito: h.name, completo: h.full };
     const key: Record<typeof next.transition.reason, MessageKey> = {
       aceito: 'habito_aceito',
@@ -193,7 +204,7 @@ export async function acceptProposal(habitId: string, force = false): Promise<Ac
   if (!force && !canStartNewHabit(h.routineId, all)) return 'rotina_ocupada';
   const next = acceptHabit(h, todayKey());
   if (!next) return 'ok';
-  await db.habits.update(h.id, { state: next.state, stateSince: next.stateSince });
+  await db.habits.update(h.id, { state: next.state, stateSince: next.stateSince, startedOn: h.startedOn ?? next.stateSince });
   await addNote('habito_aceito', { habito: h.name });
   return 'ok';
 }
@@ -202,7 +213,7 @@ export async function saveHabit(h: Habit) {
   await db.habits.put(h);
 }
 
-export async function newHabit(routineId: Period): Promise<Habit> {
+export async function newHabit(routineId: Period, area?: Area): Promise<Habit> {
   const t = todayKey();
   const order = await db.habits.where('routineId').equals(routineId).count();
   return {
@@ -219,6 +230,7 @@ export async function newHabit(routineId: Period): Promise<Habit> {
     favorite: false,
     createdOn: t,
     order,
+    area,
   };
 }
 
@@ -407,4 +419,62 @@ export async function resetAll() {
   await db.transaction('rw', TABLES.map((t) => db.table(t)), async () => {
     for (const t of TABLES) await db.table(t).clear();
   });
+}
+
+// ---------- Têmpera (temporadas de 66 dias) ----------
+
+export const allSeasons = () => db.seasons.orderBy('number').toArray();
+
+/** Temporada em andamento (aberta), ou undefined. */
+export async function currentSeason() {
+  const all = await allSeasons();
+  return all.reverse().find((s) => !s.closedAt);
+}
+
+export async function startSeason(opts: { mode: 'jornada' | 'areas'; areas: Area[] }) {
+  const number = (await db.seasons.count()) + 1;
+  let journeyId: string | undefined;
+  if (opts.mode === 'areas' && opts.areas.length > 0) {
+    const journey = buildAreaJourney(`tempera-${number}`, `Têmpera ${number}`, opts.areas.map(areaById));
+    journeyId = journey.id;
+    await db.journeys.put(journey);
+    await db.journeyProgress.put({ journeyId, currentStep: 0, startedAt: Date.now() });
+    await releaseNextStep(journeyId, true);
+  } else {
+    journeyId = (await db.journeyProgress.toArray()).find((p) => !p.completedAt)?.journeyId;
+  }
+  const id = await db.seasons.add({ number, startDate: todayKey(), mode: opts.mode, areas: opts.areas, journeyId });
+  return id;
+}
+
+/** Fecha a temporada e grava pontuação e rank finais. */
+export async function closeSeason(id: number) {
+  const s = await db.seasons.get(id);
+  if (!s || s.closedAt) return;
+  const input = await loadGameInput();
+  const finalScore = seasonScore(input, s.startDate, todayKey());
+  await db.seasons.update(id, { closedAt: Date.now(), finalScore, finalRank: rankFor(finalScore).id });
+}
+
+/** Junta os dados do banco no formato que o motor do jogo usa. */
+export async function loadGameInput(): Promise<GameInput> {
+  const [profile, habits, logs, sessions, tasks, journal, seasons] = await Promise.all([
+    getProfile(),
+    db.habits.toArray(),
+    db.habitLogs.toArray(),
+    db.focusSessions.toArray(),
+    db.tasks.toArray(),
+    db.journal.toArray(),
+    db.seasons.toArray(),
+  ]);
+  const stats = toTaskStats(tasks, sessions);
+  return {
+    habits,
+    logs,
+    sessions,
+    tasks: stats.map((t) => ({ id: t.id, category: t.category, completedAt: t.completed ? t.completedAt : undefined, isProof: isProof(t) })),
+    journal,
+    frozen: frozenFn(profile),
+    seasons,
+  };
 }
